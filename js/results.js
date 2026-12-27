@@ -99,7 +99,7 @@ export function renderResults(container) {
     const select = container.querySelector("#resultStudent");
     const output = container.querySelector("#resultOutput");
 
-    function showSelectedResult() {
+    select.addEventListener("change", () => {
 
         if (!select.value) {
             output.innerHTML = "";
@@ -190,13 +190,10 @@ export function renderResults(container) {
         output.querySelector("#printResult").addEventListener("click", () => {
             window.print();
         });
-    }
+    });
 
-    select.addEventListener("change", showSelectedResult);
-
-    // Show the first available student's result immediately on opening this module.
-    if (students.length > 0) {
+    if (students.length) {
         select.value = students[0].usn;
-        showSelectedResult();
+        select.dispatchEvent(new Event("change"));
     }
 }
